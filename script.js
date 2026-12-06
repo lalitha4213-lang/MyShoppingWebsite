@@ -17,7 +17,8 @@ const products = [
         name: "Watch",
         price: 799,
         image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
-            {
+    },
+    {
         id: 4,
         name: "Bag",
         price: 599,
@@ -53,8 +54,7 @@ const products = [
         price: 1299,
         image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400"
     }
-    }
-],
+];
 
 let cart = [];
 
@@ -94,5 +94,3 @@ function showCart() {
 
     total.innerText = "Total: ₹" + sum;
 }
-
-
