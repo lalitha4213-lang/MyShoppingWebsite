@@ -1,8 +1,23 @@
 
 const products = [
-    { id: 1, name: "T-Shirt", price: 499 },
-    { id: 2, name: "Shoes", price: 999 },
-    { id: 3, name: "Watch", price: 799 }
+    {
+        id: 1,
+        name: "T-Shirt",
+        price: 499,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"
+    },
+    {
+        id: 2,
+        name: "Shoes",
+        price: 999,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
+    },
+    {
+        id: 3,
+        name: "Watch",
+        price: 799,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+    }
 ];
 
 let cart = [];
@@ -12,6 +27,7 @@ const productList = document.getElementById("product-list");
 products.forEach(function(product) {
     productList.innerHTML += `
         <div class="product">
+            <img src="${product.image}" alt="${product.name}">
             <h3>${product.name}</h3>
             <p>Price: ₹${product.price}</p>
             <button onclick="addToCart(${product.id})">
@@ -32,13 +48,15 @@ function showCart() {
     const total = document.getElementById("total");
 
     cartItems.innerHTML = "";
-
     let sum = 0;
 
     cart.forEach(function(item) {
-        cartItems.innerHTML += `<p>${item.name} - ₹${item.price}</p>`;
+        cartItems.innerHTML +=
+            `<p>${item.name} - ₹${item.price}</p>`;
         sum += item.price;
     });
 
     total.innerText = "Total: ₹" + sum;
 }
+
+
